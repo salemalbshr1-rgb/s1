@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النظارة الذكية لذوي الإعاقة البصرية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            background: white;
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .slide::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .slide::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .slide::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .slide::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .slide-title {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .slide-subtitle {
+            font-size: 1.5em;
+            color: #666;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-bottom: 100px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .feature-desc {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .glasses-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .glasses-image {
+            width: 600px;
+            height: 400px;
+            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glasses-svg {
+            width: 80%;
+            height: 80%;
+        }
+
+        .tech-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .tech-item {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-right: 5px solid #667eea;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(-10px);
+        }
+
+        .navigation {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .nav-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        .slide-counter {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .benefit-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .team-info {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 1.3em;
+            color: #666;
+        }
+
+        .intro-content {
+            text-align: center;
+        }
+
+        .intro-icon {
+            font-size: 8em;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .intro-text {
+            font-size: 1.5em;
+            line-height: 2;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 50px;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 4em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 1.3em;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .info-section {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-right: 5px solid #667eea;
+        }
+
+        .info-section h3 {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .info-section p {
+            font-size: 1.25em;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 30px 0;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-icon {
+            font-size: 2.5em;
+            margin-left: 20px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            flex: 1;
+            border-right: 4px solid #667eea;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.4em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .spec-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #667eea;
+        }
+
+        .spec-card h4 {
+            font-size: 1.4em;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .spec-card p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .highlight-box h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .highlight-box p {
+            font-size: 1.3em;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+            }
+            
+            .slide-title {
+                font-size: 2em;
+            }
+            
+            .features-grid,
+            .benefits-grid,
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Cover -->
+        <div class="slide active" data-slide="1">
+            <div class="slide-counter">1 / 10</div>
+            <div class="slide-content intro-content">
+                <div class="intro-icon">👓</div>
+                <h1 class="slide-title">النظارة الذكية</h1>
+                <h2 class="slide-subtitle">ثورة تكنولوجية لذوي الإعاقة البصرية</h2>
+                <div class="intro-text">
+                    مشروع مبتكر يهدف إلى تحسين جودة حياة ذوي الإعاقة البصرية من خلال تقنيات الذكاء الاصطناعي المتطورة
+                </div>
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">ميزات رئيسية</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">AI</div>
+                        <div class="stat-label">ذكاء اصطناعي</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">مساعدة مستمرة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Problem -->
+        <div class="slide" data-slide="2">
+            <div class="slide-counter">2 / 10</div>
+            <div class="slide-header">
+                <h1 class="slide-title">المشكلة والحاجة</h1>
+                <h2 class="slide-subtitle">التحديات التي يواجهها ذوو الإعاقة البصرية</h2>
+            </div>
+            <div class="slide-content">
+                <div class="intro-text">
+                    يواجه ذوو الإعاقة البصرية تحديات يومية متعددة تؤثر على استقلاليتهم وجودة حياتهم
+                </div>
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-number">253M</div>
+                        <div class="stat-label">شخص في العالم</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">2.2M</div>
+                        <div class="stat-label">في الوطن العربي</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">36M</div>
+                        <div class="stat-label">فقدان كامل للبصر</div>
+                    </div>
+                </div>
+                <div class="info-section">
+                    <h3>التحديات الرئيسية:</h3>
+                    <p>• صعوبة التنقل الآمن وتجنب العوائق في الطرقات والأماكن العامة</p>
+                    <p>• عدم القدرة على قراءة اللافتات والإرشادات والمعلومات المهمة</p>
+                    <p>• التعرف على الأشخاص المعروفين في المحيط الاجتماعي</p>
+                    <p>• الوصول إلى المحتوى المطبوع من كتب ومستندات</p>
+                    <p>• الاعتماد المستمر على الآخرين في المهام اليومية</p>
+                </div>
+                <div class="highlight-box">
+                    <h3>الحاجة الماسة</h3>
+                    <p>نحتاج إلى حل تقني مبتكر يوفر الاستقلالية والأمان لهذه الفئة ويمكنهم من العيش بكرامة وثقة</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Solution with Image -->
+        <div class="slide" data-slide="3">
+            <div class="slide-counter">3 / 10</div>
+            <div class="slide-header">
+                <h1 class="slide-title">الحل المبتكر</h1>
+                <h2 class="slide-subtitle">نظارة ذكية متطورة بتقنية الذكاء الاصطناعي</h2>
+            </div>
+            <div class="slide-content">
+                <div class="glasses-container">
+                    <div class="glasses-image">
+                        <svg class="glasses-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="100" cy="100" rx="60" ry="50" fill="none" stroke="#667eea" stroke-width="8"/>
+                            <ellipse cx="100" cy="100" rx="55" ry="45" fill="#e0e7ff" opacity="0.5"/>
+                            <ellipse cx="300" cy="100" rx="60" ry="50" fill="none" stroke="#667eea" stroke-width="8"/>
+                            <ellipse cx="300" cy="100" rx="55" ry="45" fill="#e0e7ff" opacity="0.5"/>
+                            <line x1="160" y1="100" x2="240" y2="100" stroke="#667eea" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M 40 100 L 10 95" stroke="#667eea" stroke-width="8" stroke-linecap="round" fill="none"/>
+                            <path d="M 360 100 L 390 95" stroke="#667eea" stroke-width="8" stroke-linecap="round" fill="none"/>
+                            <circle cx="200" cy="95" r="8" fill="#764ba2"/>
+                            <circle cx="200" cy="95" r="4" fill="#fff"/>
+                            <circle cx="80" cy="80" r="3" fill="#764ba2" opacity="0.8">
+                                <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="120" cy="80" r="3" fill="#764ba2" opacity="0.8">
+                                <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="280" cy="80" r="3" fill="#764ba2" opacity="0.8">
+                                <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" begin="1s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="320" cy="80" r="3" fill="#764ba2" opacity="0.8">
+                                <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" begin="1.5s" repeatCount="indefinite"/>
+                            </circle>
+                        </svg>
+                    </div>
+                </div>
+                <div class="info-section">
+                    <h3>نظرة شاملة على الحل:</h3>
+                    <p>نظارة ذكية مزودة بكاميرا عالية الدقة ومستشعرات متقدمة، تعمل بتقنيات الذكاء الاصطناعي لتوفير مساعدة فورية وذكية للمستخدم في جميع الأوقات.</p>
+                </div>
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <h4>🎯 الهدف الأساسي</h4>
+                        <p>توفير استقلالية كاملة وأمان شامل لذوي الإعاقة البصرية في حياتهم اليومية</p>
+                    </div>
+                    <div class="spec-card">
+                        <h4>⚡ الأداء</h4>
+                        <p>معالجة فورية في الوقت الفعلي مع استجابة سريعة لا تتجاوز 0.5 ثانية</p>
+                    </div>
+                    <div class="spec-card">
+                        <h4>🔋 البطارية</h4>
+                        <p>عمر بطارية يصل إلى 12 ساعة من الاستخدام المتواصل</p>
+                    </div>
+                    <div class="spec-card">
+                        <h4>🌐 الاتصال</h4>
+                        <p>اتصال لاسلكي بتقنية Bluetooth وWiFi للتحديثات المستمرة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Features -->
+        <div class="slide" data-slide="4">
+            <div class="slide-counter">4 / 10</div>
+            <div class="slide-header">
+                <h1 class="slide-title">الميزات الرئيسية</h1>
+            </div>
+            <div class="slide-content">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🚧</div>
+                        <div class="feature-title">كشف العوائق</div>
+                        <div class="feature-desc">تنبيه فوري عند اقتراب أي عائق في المسار باستخدام كاميرا بدقة 4K ومستشعرات مسافات بالموجات فوق الصوتية، مع تحديد نوع العائق وبعده بدقة عالية</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📖</div>
+                        <div class="feature-title">قراءة النصوص</div>
+                        <div class="feature-desc">قراءة اللافتات والنصوص والكتب بصوت واضح مثل المسار الأصفر للقطار والإرشادات، مع دعم اللغتين العربية والإنجليزية</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <div class="feature-title">التعرف على الوجوه</div>
+                        <div class="feature-desc">حفظ وجوه الأهل والأصدقاء في الذاكرة والتعرف عليهم تلقائياً عند المقابلة مع إعلام صوتي باسم الشخص</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <div class="feature-title">قراءة الكتب</div>
+                        <div class="feature-desc">تحويل الكتب والمستندات المطبوعة إلى صوت بتقنية OCR المتطورة مع التحكم في سرعة القراءة وحفظ النصوص</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: How it Works -->
+        <div class="slide" data-slide="5">
+            <div class="slide-counter">5 / 10</div>
+            <div class="slide-header">
+                <h1 class="slide-title">آلية العمل</h1>
+                <h2 class="slide-subtitle">كيف تعمل النظارة الذكية؟</h2>
+            </div>
+            <div class="slide-content">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon">📷</div>
+                        <div class="timeline-content">
+                            <h4>1. التقاط الصورة</h4>
+                            <p>الكاميرا المدمجة تلتقط صوراً مستمرة للبيئة المحيطة بدقة عالية وبمعدل 30 إطار في الثانية</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">🧠</div>
+                        <div class="timeline-content">
+                            <h4>2. المعالجة الذكية</h4>
+                            <p>معالج مخصص للذكاء الاصطناعي يحلل الصور باستخدام خوارزميات التعلم العميق المتقدمة</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">🎯</div>
+                        <div class="timeline-content">
+                            <h4>3. التعرف والتحليل</h4>
+                            <p>تحديد العوائق والنصوص والوجوه والأشياء المختلفة باستخدام نماذج ذكاء اصطناعي مدربة</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">🔊</div>
+                        <div class="timeline-content">
+                            <h4>4. التنبيه والإعلام</h4>
+                            <p>إرسال تنبيهات صوتية واضحة ودقيقة للمستخدم عبر سماعات مدمجة عالية الجودة</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">📱</div>
+                        <div class="timeline-content">
+                            <h4>5. التزامن والحفظ</h4>
+                            <p>مزامنة البيانات مع تطبيق الهاتف الذكي وحفظ السجلات والتفضيلات</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Feature Details 1 -->
+        <div class="slide" data-slide="6">
+            <div class="slide-counter">6 / 10</div>
+            <div class="slide-header">
+                <h1 class="slide-title">تفاصيل الميزات</h1>
+                <h2 class="slide-subtitle">كشف العوائق وقراءة النصوص</h2>
+            </div>
+            <div class="slide-content">
+                <div class="info-section">
+                    <h3>🚧 كشف العوائق والتنبيه</h3>
+                    <p><strong>المكونات:</strong> كاميرا بدقة 4K مع رؤية واسعة، مستشعرات مسافات بالموجات فوق الصوتية</p>
+                    <p><strong>الوظيفة:</strong> تنبيهات صوتية واهتزازية فورية عند اقتراب العوائق</p>
+                    <p><strong>الدقة:</strong> تحديد نوع العائق وبعده بدقة عالية</p>
+                    <p><strong>الميزة:</strong> يعمل في جميع الظروف المناخية والإضاءة</p>
+                </div>
+                <div class="info-section">
+                    <h3>📖 قراءة النصوص والعلامات</h3>
+                    <p><strong>التقنية:</strong> OCR متطورة للتعرف على النصوص</p>
+                    <p><strong>القدرات:</strong> قراءة اللافتات، الإرشادات، المسار الأصفر للقطار، قوائم الطعام، الأسعار</p>
+                    <p><strong>اللغات:</strong> دعم اللغتين العربية والإنجليزية</p>
+                    <p><strong>الصوت:</strong> قراءة واضحة وطبيعية بصوت عالي الجودة</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Feature Details 2 -->
+        <div class="slide" data-slide="7">
+            <div class="slide-counter">7 / 10</div>
+            <div class="slide-header">
+                <h1 class="slide-title">تفاصيل الميزات</h1>
+                <h2 class="slide-subtitle">التعرف على الوجوه وقراءة الكتب</h2>
+            </div>
+            <div class="slide-content">
+                <div class="info-section">
+                    <h3>👥 التعرف على الوجوه</h3>
+                    <p><strong>التقنية:</strong> نظام ذكي للتعرف على الأشخاص باستخدام خوارزميات متقدمة</p>
+                    <p><strong>التخزين:</strong> حفظ وجوه الأهل والأصدقاء في الذاكرة المحمية</p>
+                    <p><strong>الوظيفة:</strong> التعرف التلقائي عند الاقتراب مع إعلام صوتي باسم الشخص</p>
+                    <p><strong>إضافات:</strong> إمكانية حفظ ملاحظات صوتية عن كل شخص</p>
+                    <p><strong>الأمان:</strong> حماية كاملة لخصوصية البيانات</p>
+                </div>
+                <div class="info-section">
+                    <h3>📚 قراءة الكتب والمستندات</h3>
+                    <p><strong>المحتوى:</strong> قراءة الكتب، الصحف، المجلات، المستندات الرسمية</p>
+                    <p><strong>التحكم:</strong> إمكانية التحكم في سرعة القراءة</p>
+                    <p><strong>الحفظ:</strong> حفظ النصوص للقراءة لاحقاً</p>
+                    <p><strong>التنسيق:</strong> دعم الملفات الإلكترونية PDF والمستندات المطبوعة</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Technology -->
+        <div class="slide" data-slide="8">
+            <div class="slide-counter">8 / 10</div>
+            <div class="slide-header">
+                <h1 class="slide-title">التقنيات المستخدمة</h1>
+            </div>
+            <div class="slide-content">
+                <ul class="tech-list">
+                    <li class="tech-item">🤖 الذكاء الاصطناعي والتعلم العميق (Deep Learning)</li>
+                    <li class="tech-item">📷 رؤية حاسوبية متطورة (Computer Vision)</li>
+                    <li class="tech-item">🔍 تقنية التعرف الضوئي على الحروف (OCR)</li>
+                    <li class="tech-item">👁️ خوارزميات التعرف على الوجوه (Face Recognition)</li>
+                    <li class="tech-item">📡 مستشعرات ذكية للمسافات (Smart Sensors)</li>
+                    <li class="tech-item">🔊 تحويل النص إلى كلام (Text-to-Speech)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 9: Benefits -->
+        <div class="slide" data-slide="9">
+            <div class="slide-counter">9 / 10</div>
+            <div class="slide-header">
+                <h1 class="slide-title">الفوائد والأثر</h1>
+            </div>
+            <div class="slide-content">
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🚶</div>
+                        <h3>استقلالية أكبر</h3>
+                        <p>حرية التنقل بثقة وأمان</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🛡️</div>
+                        <h3>سلامة محسّنة</h3>
+                        <p>تجنب الحوادث والعوائق</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🌟</div>
+                        <h3>تحسين جودة الحياة</h3>
+                        <p>تفاعل أفضل مع البيئة</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📱</div>
+                        <h3>سهولة الاستخدام</h3>
+                        <p>تصميم بسيط وعملي</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🤝</div>
+                        <h3>تواصل اجتماعي</h3>
+                        <p>التعرف على المعارف</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📖</div>
+                        <h3>الوصول للمعرفة</h3>
+                        <p>قراءة غير محدودة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Conclusion -->
+        <div class="slide" data-slide="10">
+            <div class="slide-counter">10 / 10</div>
+            <div class="slide-header">
+                <h1 class="slide-title">الخلاصة</h1>
+            </div>
+            <div class="slide-content intro-content">
+                <div class="intro-icon">✨</div>
+                <div class="highlight-box">
+                    <h3>مشروع يغير الحياة</h3>
+                    <p>النظارة الذكية تمثل نقلة نوعية في مساعدة ذوي الإعاقة البصرية، حيث تجمع بين أحدث التقنيات لتوفير حياة أكثر استقلالية وأماناً</p>
+                </div>
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">ميزات قوية</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">تقنيات متطورة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">إمكانيات لا محدودة</div>
+                    </div>
+                </div>
+                <div class="team-info">
+                    شكراً لاهتمامكم 🙏
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn">السابق</button>
+            <button class="nav-btn" id="nextBtn">التالي</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 10;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+                slide.scrollTop = 0;
+            });
+            slides[currentSlide - 1].classList.add('active');
+
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+
+            if (currentSlide === totalSlides) {
+                nextBtn.textContent = 'النهاية';
+            } else {
+                nextBtn.textContent = 'التالي';
+            }
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            showSlide(currentSlide);
+        }
+
+        document.getElementById('prevBtn').addEventListener('click', function() {
+            changeSlide(-1);
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', function() {
+            changeSlide(1);
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(-1);
+            if (e.key === 'ArrowLeft') changeSlide(1);
+        });
+
+        // Initialize
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
